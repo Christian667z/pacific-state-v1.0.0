@@ -1,0 +1,105 @@
+{
+    "mapWidth": 9000.0,
+    "mapLength": 9000.0,
+    "seaLevel": 0.0,
+    "zones": [
+        {
+            "name": "SanPaloma_CenterCity",
+            "island": "Main",
+            "kind": "City",
+            "centerX": 3500.0,
+            "centerZ": 4300.0,
+            "width": 2000.0,
+            "length": 1600.0,
+            "targetHeight": 32.0
+        },
+        {
+            "name": "SanPaloma_Residential",
+            "island": "Main",
+            "kind": "Residential",
+            "centerX": 2750.0,
+            "centerZ": 5000.0,
+            "width": 1500.0,
+            "length": 1200.0,
+            "targetHeight": 34.0
+        },
+        {
+            "name": "SanPaloma_Commercial",
+            "island": "Main",
+            "kind": "Commercial",
+            "centerX": 4250.0,
+            "centerZ": 3950.0,
+            "width": 1000.0,
+            "length": 800.0,
+            "targetHeight": 30.0
+        },
+        {
+            "name": "SanPaloma_Industrial",
+            "island": "Main",
+            "kind": "Industrial",
+            "centerX": 4350.0,
+            "centerZ": 3000.0,
+            "width": 1200.0,
+            "length": 900.0,
+            "targetHeight": 28.0
+        },
+        {
+            "name": "AirportInternational_Peripheral",
+            "island": "Airport",
+            "kind": "Peripheral",
+            "centerX": 7600.0,
+            "centerZ": 2400.0,
+            "width": 2100.0,
+            "length": 1200.0,
+            "targetHeight": 16.0
+        },
+        {
+            "name": "AirportInternational_Runway",
+            "island": "Airport",
+            "kind": "Runway",
+            "centerX": 7600.0,
+            "centerZ": 2400.0,
+            "width": 2400.0,
+            "length": 300.0,
+            "targetHeight": 14.0
+        },
+        {
+            "name": "PortSector",
+            "island": "Port",
+            "kind": "Port",
+            "centerX": 6820.0,
+            "centerZ": 7200.0,
+            "width": 550.0,
+            "length": 450.0,
+            "targetHeight": 8.0
+        },
+        {
+            "name": "Military_SPDF",
+            "island": "Port",
+            "kind": "Military",
+            "centerX": 7380.0,
+            "centerZ": 7180.0,
+            "width": 400.0,
+            "length": 400.0,
+            "targetHeight": 12.0
+        },
+        {
+            "name": "Prison_HighSecurity",
+            "island": "Port",
+            "kind": "Prison",
+            "centerX": 7000.0,
+            "centerZ": 7580.0,
+            "width": 300.0,
+            "length": 300.0,
+            "targetHeight": 12.0
+        }
+    ],
+    "airportBridgePreparation": {
+        "mainIslandCenterX": 3500.0,
+        "mainIslandCenterZ": 4300.0,
+        "airportIslandCenterX": 7600.0,
+        "airportIslandCenterZ": 2400.0,
+        "estimatedWaterGap": 368.849609375,
+        "note": "Geography only: two separated shoreline endpoint areas; no bridge generated."
+    }
+}

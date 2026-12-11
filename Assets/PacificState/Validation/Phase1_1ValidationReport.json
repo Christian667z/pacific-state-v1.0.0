@@ -1,0 +1,328 @@
+{
+    "scenePath": "Assets/PacificState/Scenes/PacificStateGeography.unity",
+    "terrainDataPath": "Assets/PacificState/Terrain/PacificStateGeography_TerrainData.asset",
+    "generatedUtc": "2026-12-11T16:00:20Z",
+    "mapWidth": 9000.0,
+    "mapLength": 9000.0,
+    "mapAreaSquareKilometers": 81.0,
+    "seaLevel": 0.0,
+    "terrainHeight": 1280.0,
+    "heightmapResolution": 2049,
+    "minElevation": -44.99176025390625,
+    "maxElevation": 427.7323913574219,
+    "maxLandElevation": 427.7323913574219,
+    "reliefRange": 472.7241516113281,
+    "landCellCount": 1781800,
+    "significantLandComponentCount": 3,
+    "landComponentSizes": [
+        1291028,
+        298767,
+        192005
+    ],
+    "airportBridgeWaterGapEstimate": 368.849609375,
+    "screenshots": [
+        "Assets/PacificState/Validation/Screenshots/Aerial_AirportIsland.png",
+        "Assets/PacificState/Validation/Screenshots/Aerial_FullArchipelago.png",
+        "Assets/PacificState/Validation/Screenshots/Aerial_MainAirportGap.png",
+        "Assets/PacificState/Validation/Screenshots/Aerial_MainIsland.png",
+        "Assets/PacificState/Validation/Screenshots/Aerial_PortIsland.png",
+        "Assets/PacificState/Validation/Screenshots/Perspective_AirportIsland.png",
+        "Assets/PacificState/Validation/Screenshots/Perspective_Archipelago.png",
+        "Assets/PacificState/Validation/Screenshots/Perspective_MainIsland.png",
+        "Assets/PacificState/Validation/Screenshots/Perspective_PortIsland.png"
+    ],
+    "checks": [
+        {
+            "name": "Scene created and saved",
+            "passed": true,
+            "details": "Assets/PacificState/Scenes/PacificStateGeography.unity"
+        },
+        {
+            "name": "Dimensions 9000m x 9000m",
+            "passed": true,
+            "details": "width=9000 length=9000 area_km2=81"
+        },
+        {
+            "name": "Real scale 1 Unity unit = 1 meter",
+            "passed": true,
+            "details": "terrain size in meters"
+        },
+        {
+            "name": "Sea level uniform y=0",
+            "passed": true,
+            "details": "seaLevel=0"
+        },
+        {
+            "name": "Heights finite",
+            "passed": true,
+            "details": "all heightmap samples checked"
+        },
+        {
+            "name": "Heights in range",
+            "passed": true,
+            "details": "normalized heights checked"
+        },
+        {
+            "name": "No holes / complete terrain",
+            "passed": true,
+            "details": "full rectangular heightmap; no missing cells"
+        },
+        {
+            "name": "No floating land",
+            "passed": true,
+            "details": "min=-44,99176 outside land terrain base=-45 ocean at 0"
+        },
+        {
+            "name": "Ocean encloses all islands",
+            "passed": true,
+            "details": "simple ocean plane larger than map"
+        },
+        {
+            "name": "Three distinct islands",
+            "passed": true,
+            "details": "significantComponents=3 allComponents=3 sizes=1291028,298767,192005"
+        },
+        {
+            "name": "Irregular natural coasts",
+            "passed": true,
+            "details": "irregular procedural shorelines; landCells=1781800"
+        },
+        {
+            "name": "Coastal features prepared",
+            "passed": true,
+            "details": "beaches, cliffs, peninsulas, coves, bays, rocky points generated in shoreline field"
+        },
+        {
+            "name": "Relief variation",
+            "passed": true,
+            "details": "reliefRange=472,7242 maxLand=427,7324"
+        },
+        {
+            "name": "Mountains",
+            "passed": true,
+            "details": "maxLand=427,7324"
+        },
+        {
+            "name": "Valleys / plateaus / plains prepared",
+            "passed": true,
+            "details": "procedural valleys, plateaus, rolling plains, flat reserved areas"
+        },
+        {
+            "name": "Main island reserved geography",
+            "passed": true,
+            "details": "SanPaloma center, residential, commercial, industrial, peripheral mountains, valleys, beaches"
+        },
+        {
+            "name": "Reserved zones inside land",
+            "passed": true,
+            "details": "reserved rectangles checked against generated shoreline"
+        },
+        {
+            "name": "Reserved zone coordinates exported",
+            "passed": true,
+            "details": "count=9"
+        },
+        {
+            "name": "Airport independent island",
+            "passed": true,
+            "details": "airport center=(7600.00, 2400.00) separated"
+        },
+        {
+            "name": "Airport runway and peripheral space",
+            "passed": true,
+            "details": "runway + peripheral rectangles inside land"
+        },
+        {
+            "name": "Airport future bridge geography",
+            "passed": true,
+            "details": "two shore endpoint zones possible; no bridge built; estimatedMinWaterGap=368,8496"
+        },
+        {
+            "name": "Airport long flat runway space",
+            "passed": true,
+            "details": "maxSteepness=0"
+        },
+        {
+            "name": "Port independent island",
+            "passed": true,
+            "details": "port center=(7000.00, 7200.00)"
+        },
+        {
+            "name": "Port sector space",
+            "passed": true,
+            "details": "port rectangle inside land and flat"
+        },
+        {
+            "name": "Military SPDF sector space",
+            "passed": true,
+            "details": "military rectangle inside land and flat; isolated"
+        },
+        {
+            "name": "High security prison sector space",
+            "passed": true,
+            "details": "prison rectangle inside land and flat; remote"
+        },
+        {
+            "name": "Port / military / prison separation",
+            "passed": true,
+            "details": "rectangles checked separated"
+        },
+        {
+            "name": "Protected port bay",
+            "passed": true,
+            "details": "west inlet shoreline prepared; no quays built"
+        },
+        {
+            "name": "Port harbor shoreline",
+            "passed": true,
+            "details": "deep protected bay candidate + flat harbor interior; no port infrastructure"
+        },
+        {
+            "name": "No forbidden generated content",
+            "passed": true,
+            "details": "no buildings, houses, roads, bridges, airport, port, prison, military, trees, vehicles, characters, decorations, districts"
+        },
+        {
+            "name": "No trees",
+            "passed": true,
+            "details": "treeInstanceCount=0 prototypes=0"
+        },
+        {
+            "name": "No grass / foliage",
+            "passed": true,
+            "details": "detailPrototypes=0; terrain.drawTreesAndFoliage=false"
+        },
+        {
+            "name": "Aerial screenshots",
+            "passed": true,
+            "details": "count=9 full + per-island + bridge-gap aerial views"
+        },
+        {
+            "name": "3D perspective screenshots",
+            "passed": true,
+            "details": "count=9 archipelago + per-island perspectives"
+        },
+        {
+            "name": "Screenshots recorded",
+            "passed": true,
+            "details": "Assets/PacificState/Validation/Screenshots/Aerial_AirportIsland.png,Assets/PacificState/Validation/Screenshots/Aerial_FullArchipelago.png,Assets/PacificState/Validation/Screenshots/Aerial_MainAirportGap.png,Assets/PacificState/Validation/Screenshots/Aerial_MainIsland.png,Assets/PacificState/Validation/Screenshots/Aerial_PortIsland.png,Assets/PacificState/Validation/Screenshots/Perspective_AirportIsland.png,Assets/PacificState/Validation/Screenshots/Perspective_Archipelago.png,Assets/PacificState/Validation/Screenshots/Perspective_MainIsland.png,Assets/PacificState/Validation/Screenshots/Perspective_PortIsland.png"
+        },
+        {
+            "name": "Scene validation",
+            "passed": true,
+            "details": "Unity scene valid; save after report"
+        },
+        {
+            "name": "Phase1.1 main coast longer and irregular",
+            "passed": true,
+            "details": "expanded angular harmonics + peninsulas + bays + coves + rocky points + varied shore rise; variation=1674,672"
+        },
+        {
+            "name": "Phase1.1 relief smoothed and concentrated",
+            "passed": true,
+            "details": "reduced uniform mountains; peripheral mountain regions; rolling hills; plateaus; valleys; wider central plain; feathered reserved-zone transitions"
+        },
+        {
+            "name": "Phase1.1 reserved zones not rectangular hard cuts",
+            "passed": true,
+            "details": "reserved rectangles have feathered outside transitions; central flattening blends into natural relief"
+        },
+        {
+            "name": "Phase1.1 central metropolis space",
+            "passed": true,
+            "details": "expanded SanPaloma_CenterCity inside main island"
+        },
+        {
+            "name": "Phase1.1 airport independent and enlarged",
+            "passed": true,
+            "details": "AirportBaseRadius=1350; center separation preserved"
+        },
+        {
+            "name": "Phase1.1 international runway reserve",
+            "passed": true,
+            "details": "width=2400 length=300 maxSteepness=0"
+        },
+        {
+            "name": "Phase1.1 runway extension space",
+            "passed": true,
+            "details": "2400m runway reserve + expanded peripheral reserve; no runway constructed"
+        },
+        {
+            "name": "Phase1.1 airport support space",
+            "passed": true,
+            "details": "terminals, parking, technical areas, security space reserved only in flat peripheral terrain"
+        },
+        {
+            "name": "Phase1.1 future bridge separation",
+            "passed": true,
+            "details": "independent island + sufficient water separation; no bridge constructed"
+        },
+        {
+            "name": "Phase1.1 port island enlarged",
+            "passed": true,
+            "details": "PortBaseRadius=1100"
+        },
+        {
+            "name": "Phase1.1 protected commercial port space",
+            "passed": true,
+            "details": "protected bay + flat expanded harbor rectangle"
+        },
+        {
+            "name": "Phase1.1 SPDF military sector expanded",
+            "passed": true,
+            "details": "larger isolated military rectangle"
+        },
+        {
+            "name": "Phase1.1 prison sector expanded",
+            "passed": true,
+            "details": "larger remote prison rectangle"
+        },
+        {
+            "name": "Phase1.1 port sectors separated",
+            "passed": true,
+            "details": "commercial / military / prison rectangles separated by natural terrain"
+        },
+        {
+            "name": "Phase1.1 geography visualization",
+            "passed": true,
+            "details": "sand / plain / hill / mountain / cliff terrain layers; slope + elevation painted; ocean already separated; no vegetation"
+        },
+        {
+            "name": "Phase1.1 no forbidden additions",
+            "passed": true,
+            "details": "only terrain textures; no scene object or vegetation additions"
+        },
+        {
+            "name": "CS0219 waterFloor removed",
+            "passed": true,
+            "details": "unused local removed"
+        },
+        {
+            "name": "Phase1.1 shoreline variation metrics",
+            "passed": true,
+            "details": "min=1900,995 max=3575,667 mean=2780,282 range=1674,672"
+        },
+        {
+            "name": "Phase1.1 not uniformly mountainous",
+            "passed": true,
+            "details": "flatPercent=76,25 steepPercent=3,59375 meanSlope=5,34663"
+        },
+        {
+            "name": "Phase1.1 required screenshots",
+            "passed": true,
+            "details": "count=7; full + main + airport + port + coast + mountains/plains + main-airport"
+        },
+        {
+            "name": "Phase1.1 original Phase1 backup preserved",
+            "passed": true,
+            "details": "Backups/Phase1_Initial"
+        },
+        {
+            "name": "Phase1.1 original Phase1 screenshots preserved",
+            "passed": true,
+            "details": "Assets/PacificState/Validation/Screenshots"
+        }
+    ],
+    "passedCount": 58,
+    "failedCount": 0
+}

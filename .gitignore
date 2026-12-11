@@ -1,0 +1,53 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+[Aa]ssets/[Ss]treamingAssets/aa*
+[Aa]ssets/[Ss]treamingAssets/aa.meta
+
+# Visual Studio / Rider / VS Code
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+*.opendb
+*.VC.db
+*.tmp
+.idea/
+.vs/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local project backups
+Backups/
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.pfx.meta
+*.p12.meta
+secrets/
+secrets.json
+secrets.json.meta
+
+# Build logs
+*.log
