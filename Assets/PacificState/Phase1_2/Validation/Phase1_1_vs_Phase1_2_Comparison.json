@@ -1,0 +1,23 @@
+{
+    "previousMapWidth": 9000.0,
+    "previousMapLength": 9000.0,
+    "previousTotalMapAreaKm2": 81.0,
+    "previousMeasuredLandAreaKm2": 34.409950256347656,
+    "newMapWidth": 18000.0,
+    "newMapLength": 18000.0,
+    "newTotalMapAreaKm2": 324.0,
+    "newMeasuredLandAreaKm2": 100.20128631591797,
+    "previousMaxElevation": 427.7323913574219,
+    "previousMinElevation": -44.99176025390625,
+    "previousReliefRange": 472.7241516113281,
+    "previousSignificantComponents": 3,
+    "previousHeightmapResolution": 2049,
+    "previousReportedMainCoastPerimeterMeters": 25446.74609375,
+    "newMaxElevation": 549.27392578125,
+    "newMinElevation": -45.01556396484375,
+    "newReliefRange": 594.2894897460938,
+    "newSignificantComponents": 3,
+    "newHeightmapResolution": 41472,
+    "newMainCoastPerimeterMeters": 62876.953125,
+    "newTotalCoastPerimeterMeters": 89859.375
+}
