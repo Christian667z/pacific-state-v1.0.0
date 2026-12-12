@@ -1,0 +1,348 @@
+{
+    "scenePath": "Assets/PacificState/Phase1_4/Scenes/PacificStateGeographyPhase14.unity",
+    "generatedUtc": "2026-12-12T19:07:22Z",
+    "mapWidth": 18000.0,
+    "mapLength": 18000.0,
+    "totalMapAreaKm2": 324.0,
+    "seaLevel": 0.0,
+    "tileSize": 2000.0,
+    "tilesPerSide": 9,
+    "tileCount": 81,
+    "tileHeightmapResolution": 513,
+    "totalHeightmapSamples": 21316689,
+    "effectiveSampleSpacingMeters": 3.90625,
+    "generationMilliseconds": 47773,
+    "metrics": {
+        "totalLandAreaKm2": 104.46504211425781,
+        "mainLandAreaKm2": 87.55430603027344,
+        "airportLandAreaKm2": 10.667896270751953,
+        "portLandAreaKm2": 6.2428436279296875,
+        "totalCoastPerimeterMeters": 75427.734375,
+        "mainCoastPerimeterMeters": 43576.171875,
+        "airportCoastPerimeterMeters": 17138.671875,
+        "portCoastPerimeterMeters": 14712.890625,
+        "mainAirportWaterGapMeters": 671.6591796875,
+        "mainPortWaterGapMeters": 450.21966552734375,
+        "airportPortWaterGapMeters": 5555.1328125,
+        "totalComponentCount": 3,
+        "significantComponentCount": 3,
+        "minElevation": -44.99481201171875,
+        "maxElevation": 407.7454833984375,
+        "meanElevation": 0.733039140701294,
+        "reliefRange": 452.74029541015625,
+        "components": [
+            {
+                "cells": 1133424,
+                "areaKm2": 87.55430603027344,
+                "perimeterMeters": 43576.171875,
+                "centerX": 6128.1357421875,
+                "centerZ": 9118.619140625,
+                "minElevation": 0.050872802734375,
+                "maxElevation": 407.7454833984375,
+                "sumX": 6945776128.0,
+                "sumZ": 10335261696.0,
+                "perimeterEdges": 4958
+            },
+            {
+                "cells": 138100,
+                "areaKm2": 10.667896270751953,
+                "perimeterMeters": 17138.671875,
+                "centerX": 13070.119140625,
+                "centerZ": 4943.00927734375,
+                "minElevation": 0.050872802734375,
+                "maxElevation": 22.95428466796875,
+                "sumX": 1804983424.0,
+                "sumZ": 682629568.0,
+                "perimeterEdges": 1950
+            },
+            {
+                "cells": 80816,
+                "areaKm2": 6.2428436279296875,
+                "perimeterMeters": 14712.890625,
+                "centerX": 12290.919921875,
+                "centerZ": 13108.9150390625,
+                "minElevation": 0.0508880615234375,
+                "maxElevation": 48.907073974609375,
+                "sumX": 993302976.0,
+                "sumZ": 1059410048.0,
+                "perimeterEdges": 1674
+            }
+        ]
+    },
+    "mainShoreSource": "Broad rounded asymmetric Catmull-Rom outline + signed-distance + FBM erosion-like shore variation",
+    "reservedShapePolicy": "rounded ellipse + feathered transitions; runway rectangle-feathered; no rectangular hard cuts",
+    "checks": [
+        {
+            "name": "Dimensions 18km x 18km",
+            "passed": true,
+            "details": "map=18000 area=324"
+        },
+        {
+            "name": "Real scale + complete terrain",
+            "passed": true,
+            "details": "all samples checked; full shared heightmaps"
+        },
+        {
+            "name": "Sea level + ocean floor",
+            "passed": true,
+            "details": "sea=0 min=-44,99481 floor=-45"
+        },
+        {
+            "name": "No holes / cracks / floating / overlap",
+            "passed": true,
+            "details": "maxSeamError=0; three separate islands"
+        },
+        {
+            "name": "Terrain seams + chunk continuity",
+            "passed": true,
+            "details": "shared borders; 9x9 2km; groupingID; neighbors; Flush"
+        },
+        {
+            "name": "Chunk resolution evaluated",
+            "passed": true,
+            "details": "spacing=3,90625; 513 per 2km; no blanket resolution multiplication"
+        },
+        {
+            "name": "Target total land area 100-130 km2",
+            "passed": true,
+            "details": "measured=104,465 MainShoreScale=6160"
+        },
+        {
+            "name": "San Paloma broad rounded silhouette",
+            "passed": true,
+            "details": "main=87,55431; shoreline complexity=4,657044; broad asymmetric coast without star-like spikes"
+        },
+        {
+            "name": "Three distinct islands",
+            "passed": true,
+            "details": "count=3 totalComponents=3"
+        },
+        {
+            "name": "Long irregular California coast",
+            "passed": true,
+            "details": "mainCoast=43576,17 total=75427,73"
+        },
+        {
+            "name": "Coastal variety",
+            "passed": true,
+            "details": "long + isolated beaches, urban beaches, cliffs, coves, bays, peninsulas, caps, rocky points, progressive shore, localized cliffs"
+        },
+        {
+            "name": "Wide peninsulas + avoid narrow dead ends",
+            "passed": true,
+            "details": "wide shoreline keys; no excessive thin fingers"
+        },
+        {
+            "name": "Organic relief",
+            "passed": true,
+            "details": "min=-44,99481 max=407,7455 range=452,7403"
+        },
+        {
+            "name": "Large coastal plain + organic transitions",
+            "passed": true,
+            "details": "plainMask ellipse + feathered; no rectangle / perfect circle"
+        },
+        {
+            "name": "Urban extension space",
+            "passed": true,
+            "details": "center + residential + commercial + industrial + suburban + administrative + peripheral"
+        },
+        {
+            "name": "Mountains + hills north / northeast",
+            "passed": true,
+            "details": "mountainRegion=north + northeast; not encircling; valleys; plateaus; buildable pentes; scenic + highland reserves"
+        },
+        {
+            "name": "No artificial striations / vertical walls",
+            "passed": true,
+            "details": "smoothstep + FBM + Catmull-Rom; no cube mountains; no hard rectangle flats"
+        },
+        {
+            "name": "Reserved zones rounded + feathered",
+            "passed": true,
+            "details": "ellipse-feathered; rectangle-feathered only runway; no rectangular hard cuts"
+        },
+        {
+            "name": "Reserved zones inside land",
+            "passed": true,
+            "details": "failed=0 count=20"
+        },
+        {
+            "name": "Airport independent elongated improved island",
+            "passed": true,
+            "details": "airport=10,6679; shoreline not perfect oval"
+        },
+        {
+            "name": "Airport runway 3400m + support space",
+            "passed": true,
+            "details": "runway=3400 maxSteepness=0"
+        },
+        {
+            "name": "Main airport water gap 550-750m",
+            "passed": true,
+            "details": "actualGap=671,6592m; target550-750; no 1950m separation"
+        },
+        {
+            "name": "Future suspension bridge separation + connection",
+            "passed": true,
+            "details": "actualGap=671,6592m; two shoreline endpoint zones; no bridge"
+        },
+        {
+            "name": "Airport extension + maritime separation",
+            "passed": true,
+            "details": "extension reserve; independent water corridor"
+        },
+        {
+            "name": "Port commercial improved island",
+            "passed": true,
+            "details": "port=6,242844; less circular; harbor geometry"
+        },
+        {
+            "name": "Protected bay + harbor shoreline",
+            "passed": true,
+            "details": "protected inlet + anses + rocky points + logistical shore + wide entrance"
+        },
+        {
+            "name": "Port flat commercial sector",
+            "passed": true,
+            "details": "port sector inside + flat"
+        },
+        {
+            "name": "Port logistics",
+            "passed": true,
+            "details": "logistics reserve"
+        },
+        {
+            "name": "Military SPDF separate",
+            "passed": true,
+            "details": "isolated + flat + separated"
+        },
+        {
+            "name": "Prison high security separate",
+            "passed": true,
+            "details": "remote + separated + natural surroundings"
+        },
+        {
+            "name": "Port military prison separation",
+            "passed": true,
+            "details": "rectangles tested conservative; ellipses inside"
+        },
+        {
+            "name": "Main port water gap 350-500m",
+            "passed": true,
+            "details": "mainPortGap=450,2197m; target350-500; not 176m"
+        },
+        {
+            "name": "Port maritime approach to south bay + industry",
+            "passed": true,
+            "details": "mainPortGap=450,2197m; navigable separation; industrial connector corridor reserved"
+        },
+        {
+            "name": "Future corridors",
+            "passed": true,
+            "details": "count=9; splines not rendered; no roads"
+        },
+        {
+            "name": "Future routing distances + access",
+            "passed": true,
+            "details": "20-30km+ routes; coast; mountain; valley; highway; beach; port; airport; industry"
+        },
+        {
+            "name": "Player-height test views + temporary cameras",
+            "passed": true,
+            "details": "temporary cameras rendered + destroyed; beach + rocky + valley + mountain road + urban + hill + port"
+        },
+        {
+            "name": "Screenshots aerial",
+            "passed": true,
+            "details": "full + per island + separation + sectors + segmented"
+        },
+        {
+            "name": "Screenshots coastal closeups",
+            "passed": true,
+            "details": "long beach + south bay + rocky + west + east + closeup + corrected"
+        },
+        {
+            "name": "Screenshots relief + player",
+            "passed": true,
+            "details": "mountains + valley + perspective + player views"
+        },
+        {
+            "name": "No forbidden generated content",
+            "passed": true,
+            "details": "no buildings / houses / roads / bridges / infrastructure / decoration"
+        },
+        {
+            "name": "No trees grass vehicles characters",
+            "passed": true,
+            "details": "numeric scan; only terrain + ocean + camera + light"
+        },
+        {
+            "name": "Scene saved + valid structure",
+            "passed": true,
+            "details": "Assets/PacificState/Phase1_4/Scenes/PacificStateGeographyPhase14.unity"
+        },
+        {
+            "name": "Phase1.2 preserved",
+            "passed": true,
+            "details": "Assets/PacificState/Phase1_2/Scenes/PacificStateGeographyPhase12.unity"
+        },
+        {
+            "name": "Phase1.2 report preserved",
+            "passed": true,
+            "details": "Assets/PacificState/Phase1_2/Validation/Phase1_2ValidationReport.json"
+        },
+        {
+            "name": "Backups preserved",
+            "passed": true,
+            "details": "local backups intact"
+        },
+        {
+            "name": "Progressive coastal feathering +2.5 / -3.5",
+            "passed": true,
+            "details": "+2.5 at shore; -3.5 across feather; ocean floor after; no plaque-decoupee"
+        },
+        {
+            "name": "Playable sandy + progressive shore slopes",
+            "passed": true,
+            "details": "sandy shore + inland slope sampled; no universal cliffs"
+        },
+        {
+            "name": "Localized cliffs + no artificial striations",
+            "passed": true,
+            "details": "cliff angles tested separately; smoothed ridges; finite relief"
+        },
+        {
+            "name": "Reserved zone smooth + flat transitions",
+            "passed": true,
+            "details": "all reserved + critical Port_Logistics / SPDF / Prison / Runway checked; feathered inside"
+        },
+        {
+            "name": "Airport compact organic runway + support",
+            "passed": true,
+            "details": "3400 runway + taxis + terminals + parking + technical + extension; no pinch"
+        },
+        {
+            "name": "Heightmap cache + rebuild support",
+            "passed": true,
+            "details": "cacheCount=81; ReuseCachedHeightmaps=True; Rebuild From Cached Heightmaps"
+        },
+        {
+            "name": "Phase1.3 preserved",
+            "passed": true,
+            "details": "Assets/PacificState/Phase1_3/Scenes/PacificStateGeographyPhase13.unity"
+        },
+        {
+            "name": "Phase1.3 report preserved",
+            "passed": true,
+            "details": "Assets/PacificState/Phase1_3/Validation/Phase1_3ValidationReport.json"
+        },
+        {
+            "name": "CS0219 no unused locals",
+            "passed": true,
+            "details": "no waterFloor local"
+        }
+    ],
+    "passedCount": 54,
+    "failedCount": 0
+}

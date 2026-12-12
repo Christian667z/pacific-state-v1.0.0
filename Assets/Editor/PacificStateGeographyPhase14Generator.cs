@@ -44,7 +44,7 @@ namespace PacificState.Editor
         public const string Phase13ReportPath = "Assets/PacificState/Phase1_3/Validation/Phase1_3ValidationReport.json";
 
         private static readonly Vector2 MainCenter = new Vector2(6000f, 9000f);
-        private static float MainShoreScale = 4790f;
+        private static float MainShoreScale = 6160f;
 
         private static readonly Vector2 AirportCenter = new Vector2(12600f, 4800f);
         private const float AirportShoreScale = 1900f;
@@ -52,19 +52,16 @@ namespace PacificState.Editor
         private const float AirportStretchZ = 0.90f;
         private const float AirportRunwayLength = 3400f;
 
-        private static readonly Vector2 PortCenter = new Vector2(12600f, 13400f);
+        private static readonly Vector2 PortCenter = new Vector2(12247f, 13046f);
         private const float PortShoreScale = 1550f;
 
         private static readonly List<Vector2> MainShoreKeys = new List<Vector2>
         {
-            new Vector2(0.98f,-0.10f), new Vector2(1.05f,0.12f), new Vector2(0.92f,0.32f), new Vector2(1.18f,0.45f),
-            new Vector2(1.02f,0.66f), new Vector2(0.82f,0.80f), new Vector2(0.52f,0.76f), new Vector2(0.38f,0.95f),
-            new Vector2(0.20f,1.12f), new Vector2(0.02f,1.02f), new Vector2(-0.20f,1.18f), new Vector2(-0.38f,1.02f),
-            new Vector2(-0.54f,1.12f), new Vector2(-0.75f,0.92f), new Vector2(-1.02f,0.76f), new Vector2(-1.15f,0.48f),
-            new Vector2(-0.94f,0.30f), new Vector2(-1.10f,0.08f), new Vector2(-0.96f,-0.12f), new Vector2(-1.12f,-0.32f),
-            new Vector2(-0.92f,-0.50f), new Vector2(-1.02f,-0.72f), new Vector2(-0.78f,-0.88f), new Vector2(-0.55f,-1.00f),
-            new Vector2(-0.32f,-1.12f), new Vector2(-0.08f,-1.18f), new Vector2(0.15f,-1.12f), new Vector2(0.32f,-0.96f),
-            new Vector2(0.48f,-0.78f), new Vector2(0.72f,-0.82f), new Vector2(0.90f,-0.62f), new Vector2(1.02f,-0.36f)
+            new Vector2(0.90f,-0.08f), new Vector2(0.94f,0.12f), new Vector2(0.86f,0.32f), new Vector2(0.68f,0.52f),
+            new Vector2(0.42f,0.70f), new Vector2(0.12f,0.81f), new Vector2(-0.20f,0.82f), new Vector2(-0.48f,0.70f),
+            new Vector2(-0.70f,0.52f), new Vector2(-0.84f,0.28f), new Vector2(-0.88f,0.02f), new Vector2(-0.78f,-0.18f),
+            new Vector2(-0.66f,-0.34f), new Vector2(-0.68f,-0.50f), new Vector2(-0.45f,-0.67f), new Vector2(-0.16f,-0.78f),
+            new Vector2(0.18f,-0.79f), new Vector2(0.48f,-0.66f), new Vector2(0.70f,-0.48f), new Vector2(0.85f,-0.28f)
         };
 
         private static readonly List<Vector2> AirportShoreKeys = new List<Vector2>
@@ -419,7 +416,7 @@ namespace PacificState.Editor
         {
             inside = false;
             Vector2 p = new Vector2(x - MainCenter.x, z - MainCenter.y);
-            if (p.x < -6000f || p.x > 6000f || p.y < -6000f || p.y > 6000f) return 0f;
+            if (p.x < -6250f || p.x > 6250f || p.y < -6250f || p.y > 6250f) return 0f;
             float shoreDistance = SignedDistanceToPolygon(p, MainShorePolygon);
             if (shoreDistance <= 0f) return 0f;
             inside = true;
@@ -797,9 +794,9 @@ namespace PacificState.Editor
 
         private static Vector3 FindShorePoint(float angle)
         {
-            Vector2 dir=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle)); float lo=0f; float hi=5000f; bool inside=PointInsideNamedIsland("Main",MainCenter.x+dir.x,MainCenter.y+dir.y);
-            for(int i=0;i<32;i++){ float mid=(lo+hi)*.5f; float x=MainCenter.x+dir.x*mid; float z=MainCenter.y+dir.y*mid; bool isInside=PointInsideNamedIsland("Main",x,z); if(isInside)lo=mid;else hi=mid; }
-            float boundary=(lo+hi)*.5f; float px=MainCenter.x+dir.x*(boundary*.985f); float pz=MainCenter.y+dir.y*(boundary*.985f); return new Vector3(px,0,pz);
+            Vector2 dir=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle)); float lo=0f; float hi=12000f; bool inside=PointInsideNamedIsland("Main",MainCenter.x+dir.x,MainCenter.y+dir.y);
+            for(int i=0;i<40;i++){ float mid=(lo+hi)*.5f; float x=MainCenter.x+dir.x*mid; float z=MainCenter.y+dir.y*mid; bool isInside=PointInsideNamedIsland("Main",x,z); if(isInside)lo=mid;else hi=mid; }
+            float boundary=(lo+hi)*.5f; float px=MainCenter.x+dir.x*boundary; float pz=MainCenter.y+dir.y*boundary; return new Vector3(px,0,pz);
         }
 
         private static Vector3 FindMountainPoint()
@@ -955,7 +952,7 @@ namespace PacificState.Editor
 
         private static Phase14ValidationReport BuildValidationReport(Scene scene,Terrain[,] tiles,Phase14GeographyMetrics metrics,bool seamsValid,float maxSeamError,int screenshotCount,bool samplesFinite,bool samplesInRange,int generatedSamples,long generationMilliseconds,string projectRoot)
         {
-            Phase14ValidationReport report=new Phase14ValidationReport();report.scenePath=ScenePath;report.generatedUtc=DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");report.mapWidth=MapSize;report.mapLength=MapSize;report.totalMapAreaKm2=TotalMapAreaKm2;report.seaLevel=SeaLevel;report.tileSize=TileSize;report.tilesPerSide=TilesPerSide;report.tileCount=TotalTileCount;report.tileHeightmapResolution=TileHeightmapResolution;report.effectiveSampleSpacingMeters=EffectiveSampleSpacing;report.totalHeightmapSamples=generatedSamples;report.generationMilliseconds=generationMilliseconds;report.metrics=metrics;report.mainShoreSource="Catmull-Rom closed spline + signed-distance + FBM erosion-like shore variation";report.reservedShapePolicy="rounded ellipse + feathered transitions; runway rectangle-feathered; no rectangular hard cuts";
+            Phase14ValidationReport report=new Phase14ValidationReport();report.scenePath=ScenePath;report.generatedUtc=DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");report.mapWidth=MapSize;report.mapLength=MapSize;report.totalMapAreaKm2=TotalMapAreaKm2;report.seaLevel=SeaLevel;report.tileSize=TileSize;report.tilesPerSide=TilesPerSide;report.tileCount=TotalTileCount;report.tileHeightmapResolution=TileHeightmapResolution;report.effectiveSampleSpacingMeters=EffectiveSampleSpacing;report.totalHeightmapSamples=generatedSamples;report.generationMilliseconds=generationMilliseconds;report.metrics=metrics;report.mainShoreSource="Broad rounded asymmetric Catmull-Rom outline + signed-distance + FBM erosion-like shore variation";report.reservedShapePolicy="rounded ellipse + feathered transitions; runway rectangle-feathered; no rectangular hard cuts";
 
             Add(report,"Dimensions 18km x 18km",Mathf.Abs(MapSize-18000f)<.01f&&Mathf.Abs(TotalMapAreaKm2-324f)<.01f,"map=18000 area=324");
             Add(report,"Real scale + complete terrain",samplesFinite&&samplesInRange,"all samples checked; full shared heightmaps");
@@ -964,7 +961,8 @@ namespace PacificState.Editor
             Add(report,"Terrain seams + chunk continuity",seamsValid,"shared borders; 9x9 2km; groupingID; neighbors; Flush");
             Add(report,"Chunk resolution evaluated",EffectiveSampleSpacing<4f,"spacing=" + EffectiveSampleSpacing + "; 513 per 2km; no blanket resolution multiplication");
             Add(report,"Target total land area 100-130 km2",metrics.totalLandAreaKm2>=100f&&metrics.totalLandAreaKm2<=130f,"measured=" + metrics.totalLandAreaKm2 + " MainShoreScale=" + MainShoreScale);
-            Add(report,"San Paloma dominant + compact organic",metrics.mainLandAreaKm2>metrics.airportLandAreaKm2+metrics.portLandAreaKm2&&metrics.mainLandAreaKm2>45f,"main=" + metrics.mainLandAreaKm2 + "; not star / patate; asymmetric");
+            float mainShoreComplexity = metrics.mainLandAreaKm2 > 0f ? metrics.mainCoastPerimeterMeters / Mathf.Sqrt(metrics.mainLandAreaKm2 * 1000000f) : float.MaxValue;
+            Add(report,"San Paloma broad rounded silhouette",metrics.mainLandAreaKm2>metrics.airportLandAreaKm2+metrics.portLandAreaKm2&&metrics.mainLandAreaKm2>45f&&mainShoreComplexity<=4.8f,"main=" + metrics.mainLandAreaKm2 + "; shoreline complexity=" + mainShoreComplexity + "; broad asymmetric coast without star-like spikes");
             Add(report,"Three distinct islands",metrics.significantComponentCount==3,"count=" + metrics.significantComponentCount + " totalComponents=" + metrics.totalComponentCount);
             Add(report,"Long irregular California coast",metrics.mainCoastPerimeterMeters>32000f,"mainCoast=" + metrics.mainCoastPerimeterMeters + " total=" + metrics.totalCoastPerimeterMeters);
             Add(report,"Coastal variety",metrics.mainCoastPerimeterMeters>32000f,"long + isolated beaches, urban beaches, cliffs, coves, bays, peninsulas, caps, rocky points, progressive shore, localized cliffs");
@@ -1035,7 +1033,7 @@ namespace PacificState.Editor
 
         private static Phase14GenerationParameters BuildGenerationParameters()
         {
-            Phase14GenerationParameters p=new Phase14GenerationParameters();p.project="PACIFIC STATE";p.phase="Phase 1.4 organic California coast reconstruction";p.scenePath=ScenePath;p.mapWidth=MapSize;p.mapLength=MapSize;p.totalMapAreaKm2=TotalMapAreaKm2;p.targetLandAreaKm2Min=100f;p.targetLandAreaKm2Max=130f;p.seaLevel=SeaLevel;p.oceanDepth=OceanDepth;p.waterFloorDepth=WaterFloorDepth;p.terrainTotalHeight=TerrainTotalHeight;p.maxMountainHeight=MaxMountainHeight;p.tileSize=TileSize;p.tilesPerSide=TilesPerSide;p.tileCount=TotalTileCount;p.tileHeightmapResolution=TileHeightmapResolution;p.effectiveSampleSpacing=EffectiveSampleSpacing;p.totalHeightmapSamples=TotalTileCount*TileHeightmapResolution*TileHeightmapResolution;p.randomSeed=RandomSeed;p.mainIslandName="San Paloma";p.mainIslandCenterX=MainCenter.x;p.mainIslandCenterZ=MainCenter.y;p.mainShoreScale=MainShoreScale;p.mainShoreModel="Catmull-Rom closed spline + signed-distance + organic relief";p.airportIslandCenterX=AirportCenter.x;p.airportIslandCenterZ=AirportCenter.y;p.airportShoreScale=AirportShoreScale;p.airportStretchX=AirportStretchX;p.airportStretchZ=AirportStretchZ;p.airportRunwayReserveMeters=AirportRunwayLength;p.portIslandCenterX=PortCenter.x;p.portIslandCenterZ=PortCenter.y;p.portShoreScale=PortShoreScale;p.streamingChunkSize=TileSize;p.forbiddenContentPolicy="Geography only; no infrastructure or decorative content";p.coastalBeachHeight=CoastalBeachHeight;p.coastalUnderwaterDepth=CoastalUnderwaterDepth;p.coastalFeatherWidth=CoastalFeatherWidth;p.reuseCachedHeightmaps=ReuseCachedHeightmaps;p.writeHeightmapCache=WriteHeightmapCache;p.heightmapCacheFolder=ValidationFolder + "/HeightmapCache";return p;
+            Phase14GenerationParameters p=new Phase14GenerationParameters();p.project="PACIFIC STATE";p.phase="Phase 1.4 organic California coast reconstruction";p.scenePath=ScenePath;p.mapWidth=MapSize;p.mapLength=MapSize;p.totalMapAreaKm2=TotalMapAreaKm2;p.targetLandAreaKm2Min=100f;p.targetLandAreaKm2Max=130f;p.seaLevel=SeaLevel;p.oceanDepth=OceanDepth;p.waterFloorDepth=WaterFloorDepth;p.terrainTotalHeight=TerrainTotalHeight;p.maxMountainHeight=MaxMountainHeight;p.tileSize=TileSize;p.tilesPerSide=TilesPerSide;p.tileCount=TotalTileCount;p.tileHeightmapResolution=TileHeightmapResolution;p.effectiveSampleSpacing=EffectiveSampleSpacing;p.totalHeightmapSamples=TotalTileCount*TileHeightmapResolution*TileHeightmapResolution;p.randomSeed=RandomSeed;p.mainIslandName="San Paloma";p.mainIslandCenterX=MainCenter.x;p.mainIslandCenterZ=MainCenter.y;p.mainShoreScale=MainShoreScale;p.mainShoreModel="Broad rounded asymmetric Catmull-Rom outline + signed-distance + organic relief";p.airportIslandCenterX=AirportCenter.x;p.airportIslandCenterZ=AirportCenter.y;p.airportShoreScale=AirportShoreScale;p.airportStretchX=AirportStretchX;p.airportStretchZ=AirportStretchZ;p.airportRunwayReserveMeters=AirportRunwayLength;p.portIslandCenterX=PortCenter.x;p.portIslandCenterZ=PortCenter.y;p.portShoreScale=PortShoreScale;p.streamingChunkSize=TileSize;p.forbiddenContentPolicy="Geography only; no infrastructure or decorative content";p.coastalBeachHeight=CoastalBeachHeight;p.coastalUnderwaterDepth=CoastalUnderwaterDepth;p.coastalFeatherWidth=CoastalFeatherWidth;p.reuseCachedHeightmaps=ReuseCachedHeightmaps;p.writeHeightmapCache=WriteHeightmapCache;p.heightmapCacheFolder=ValidationFolder + "/HeightmapCache";return p;
         }
 
         private static Phase14ReservedZoneOutput BuildReservedZoneOutput()
